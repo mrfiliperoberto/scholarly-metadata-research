@@ -20,7 +20,7 @@ Two small, reproducible studies of scholarly metadata built on open bibliographi
 - Explicit operational definitions: institutional country versus authorship country, full counting versus unique counting, and documented denominators.
 - Data-rights handling. Abstracts and full text are never requested or stored, and a guard enforces this ([DATA_RIGHTS_AUDIT.md](DATA_RIGHTS_AUDIT.md)).
 - A search strategy tested for sensitivity: language, field, breadth and geographic definition.
-- 92 offline unit tests and 2 opt-in integration tests, with `ruff` and `mypy` clean.
+- 107 offline unit tests and 2 opt-in integration tests, with `ruff` and `mypy` clean.
 
 ## Layout
 ```

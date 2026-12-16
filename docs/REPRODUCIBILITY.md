@@ -15,7 +15,7 @@ py -3.14 -m venv .venv
 
 ## Test
 ```powershell
-.\.venv\Scripts\python.exe -m pytest                 # 92 offline tests; integration tests skipped
+.\.venv\Scripts\python.exe -m pytest                 # 107 offline tests pass; 2 integration tests skipped
 .\.venv\Scripts\python.exe -m ruff check .
 .\.venv\Scripts\python.exe -m mypy shared/scholarly_common projects/openalex_brazil_canada/src/oa_bc projects/crossref_metadata_audit/src/cr_audit
 $env:RUN_INTEGRATION="1"; .\.venv\Scripts\python.exe -m pytest tests/test_integration.py; Remove-Item Env:RUN_INTEGRATION   # 4 real calls
@@ -38,9 +38,9 @@ python scripts/workspace_audit.py
 About $0.055 of the shared daily keyless OpenAlex budget ($0.10/day for keyless use, as documented by OpenAlex on 2026-12-12; the pricing page updated on 2026-12-16 no longer mentions keyless usage), and about 110 Crossref requests at ≤1 req/s. Total time is around 5 minutes. If the budget guard stops a run, rerun the same command the next day: collection resumes from `checkpoint.json` and counts resume per strategy.
 
 ## What will differ on re-run
-OpenAlex and Crossref are live databases, so counts, citation numbers, OA status and individual records will change. To reproduce the analysis of the reference data rather than a new collection, keep `data/raw/` and run only `process`, `analyze`, `sample` (deterministic given `works.csv`) and `compare`. The SHA-256 hashes of the processed files are in `data/processed/file_hashes.json` and `local/environment_report.txt`. **The hashes demonstrate integrity; they do not grant any right to redistribute the data.**
+OpenAlex and Crossref are live databases, so counts, citation numbers, OA status and individual records will change. To reproduce the analysis of the reference data rather than a new collection, keep `data/raw/` and run only `process`, `analyze`, `sample` (deterministic given `works.csv`) and `compare`. The SHA-256 hashes of the processed files are in `data/processed/file_hashes.json` and `local/environment_report.txt` (generated locally; not included in the repository). **The hashes demonstrate integrity; they do not grant any right to redistribute the data.**
 
 ## Determinism
 - The sample depends only on `works.csv` content, `size` and `seed` (input order is irrelevant; tested).
 - All aggregation functions are pure (tested for identical outputs on identical inputs).
-- Notebooks call `src/` functions; executed copies go to `local/executed_notebooks/`.
+- Notebooks call `src/` functions; executed copies go to `local/executed_notebooks/` (generated locally; not included in the repository).
