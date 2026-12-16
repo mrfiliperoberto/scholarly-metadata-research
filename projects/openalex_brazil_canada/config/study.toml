@@ -1,0 +1,116 @@
+# Study configuration for Project 1 (OpenAlex, Brazil and Canada, 2015-2025).
+# Every query parameter used by the collection is defined here, not in code.
+# See RESEARCH_METHODOLOGY.md for the rationale behind each strategy.
+
+[api]
+base_url = "https://api.openalex.org"
+per_page = 100                 # documented supported maximum
+timeout_seconds = 30
+max_retries = 5
+backoff_base_seconds = 2.0
+backoff_max_seconds = 60.0
+max_wait_seconds = 120.0       # longer Retry-After => stop (daily budget exhausted)
+min_interval_seconds = 0.25    # <= 4 req/s, well below the keyless 10 req/s limit
+max_records = 5000             # hard cap on records collected per strategy
+# Stop collecting if the remaining daily budget reported by the API (USD)
+# falls below this reserve, so the shared keyless budget is never fully drained.
+budget_reserve_usd = 0.02
+user_agent = "scholarly-metadata-research/0.1 (independent academic portfolio project; python-requests)"
+
+[scope]
+from_year = 2015
+to_year = 2025
+countries = ["BR", "CA"]
+# Operational definition: country of an institution linked to an authorship.
+country_filter_field = "authorships.institutions.country_code"
+country_group_by_field = "authorships.institutions.country_code"
+
+# ---------------------------------------------------------------------------
+# Search strategies. `role` values:
+#   core        -> collected at record level and analysed
+#   sensitivity -> count-only alternatives to the core definition
+#   related     -> count-only adjacent dimensions (NOT equivalent to open science)
+# `field` is an OpenAlex filter that performs a server-side text search.
+# `country_field` overrides scope.country_filter_field (definition sensitivity).
+# ---------------------------------------------------------------------------
+
+[[strategies]]
+name = "core"
+role = "core"
+field = "title_and_abstract.search"
+terms = ['"open science"', '"open research"', '"open scholarship"', '"ciência aberta"', '"ciencia abierta"', '"science ouverte"']
+description = "Umbrella-concept phrases in English plus Portuguese, Spanish and French equivalents, matched in title or abstract."
+year_breakdown = false
+
+[[strategies]]
+name = "core_english_only"
+role = "sensitivity"
+field = "title_and_abstract.search"
+terms = ['"open science"', '"open research"', '"open scholarship"']
+description = "Language sensitivity: English phrases only."
+year_breakdown = true
+
+[[strategies]]
+name = "narrow_title_only"
+role = "sensitivity"
+field = "title.search"
+terms = ['"open science"', '"open research"', '"open scholarship"', '"ciência aberta"', '"ciencia abierta"', '"science ouverte"']
+description = "Field sensitivity: same phrases, title only (more specific, less sensitive)."
+year_breakdown = true
+
+[[strategies]]
+name = "core_authorship_countries"
+role = "sensitivity"
+field = "title_and_abstract.search"
+terms = ['"open science"', '"open research"', '"open scholarship"', '"ciência aberta"', '"ciencia abierta"', '"science ouverte"']
+country_field = "authorships.countries"
+description = "Geographic-definition sensitivity: authorships.countries (may include countries inferred from raw affiliation strings) instead of institution country codes."
+year_breakdown = false
+
+[[strategies]]
+name = "related_open_access"
+role = "related"
+field = "title_and_abstract.search"
+terms = ['"open access"', '"acesso aberto"', '"libre accès"']
+description = "Adjacent dimension: open access as a topic (not open-access status)."
+year_breakdown = false
+
+[[strategies]]
+name = "related_open_data"
+role = "related"
+field = "title_and_abstract.search"
+terms = ['"open data"', '"data sharing"', '"dados abertos"', '"données ouvertes"']
+description = "Adjacent dimension: open data and data sharing."
+year_breakdown = false
+
+[[strategies]]
+name = "related_open_peer_review"
+role = "related"
+field = "title_and_abstract.search"
+terms = ['"open peer review"']
+description = "Adjacent dimension: open peer review."
+year_breakdown = false
+
+[[strategies]]
+name = "related_preregistration"
+role = "related"
+field = "title_and_abstract.search"
+terms = ['"preregistration"', '"pre-registration"', '"registered report"']
+description = "Adjacent dimension: preregistration and registered reports."
+year_breakdown = false
+
+[[strategies]]
+name = "broad_union"
+role = "sensitivity"
+field = "title_and_abstract.search"
+terms = ['"open science"', '"open research"', '"open scholarship"', '"ciência aberta"', '"ciencia abierta"', '"science ouverte"', '"open access"', '"open data"', '"open peer review"', '"preregistration"']
+description = "Breadth sensitivity: core phrases OR selected adjacent dimensions (illustrates how much a broad definition inflates the corpus)."
+year_breakdown = false
+
+[collection]
+# Fields requested with `select`. abstract_inverted_index is deliberately absent.
+select = [
+    "id", "doi", "title", "publication_year", "publication_date", "type",
+    "authorships", "primary_location", "open_access", "cited_by_count",
+    "locations_count", "countries_distinct_count", "institutions_distinct_count",
+]

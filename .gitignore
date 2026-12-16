@@ -1,0 +1,39 @@
+# --- environment and tooling ---
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# --- secrets: never commit ---
+.env
+*.key
+
+# --- data: real data is never committed by default ---
+# Raw API responses, caches, checkpoints and processed record-level tables.
+projects/*/data/raw/
+projects/*/data/processed/
+projects/*/data/processed_v2/
+projects/*/data/synthetic/
+projects/*/data/*.jsonl
+
+# --- outputs derived from real data ---
+# Publication of these requires a human decision (see DATA_RIGHTS_AUDIT.md, §1).
+projects/*/figures/*.png
+# v0.1 release (owner decision 2026-12-16): only the aggregate v2 PNG figures are published.
+projects/*/figures/v2/*
+!projects/*/figures/v2/*.png
+projects/*/reports/generated/
+
+# --- private local area: logs, run notes, review report ---
+local/
+
+# --- v0.1 release (owner decisions 2026-12-16) ---
+# The record-level ISS-01 reconciliation stays local; reports/ISS_01_SUMMARY.md is the public version.
+projects/openalex_brazil_canada/reports/ISS_01_RECONCILIATION.md
+# The two aggregate Project 2 figures are published.
+!projects/crossref_metadata_audit/figures/p2_completeness.png
+!projects/crossref_metadata_audit/figures/p2_agreement.png

@@ -1,0 +1,35 @@
+# Configuration for Project 2 (DOI metadata quality audit: OpenAlex vs Crossref).
+
+[sample]
+size = 100                       # within the 50-100 range set in the study design
+seed = 20261216                  # fixed seed: the sample is reproducible
+# Strata: country group x publication period (proportional allocation).
+periods = [[2015, 2018], [2019, 2021], [2022, 2025]]
+source_works_csv = "../../openalex_brazil_canada/data/processed/works.csv"  # relative to this config dir
+
+[crossref]
+base_url = "https://api.crossref.org"
+timeout_seconds = 30
+max_retries = 5
+backoff_base_seconds = 2.0
+backoff_max_seconds = 60.0
+max_wait_seconds = 120.0
+min_interval_seconds = 1.0       # public pool allows 5 req/s for DOI lookups; we use <=1 req/s
+user_agent = "scholarly-metadata-research/0.1 (independent academic portfolio project; python-requests)"
+# Contact e-mail ("polite pool") is read ONLY from the CROSSREF_MAILTO environment
+# variable and is never hard-coded. Left unset by default (public pool).
+
+[openalex]
+base_url = "https://api.openalex.org"
+timeout_seconds = 30
+max_retries = 5
+backoff_base_seconds = 2.0
+backoff_max_seconds = 60.0
+max_wait_seconds = 120.0
+min_interval_seconds = 0.25
+user_agent = "scholarly-metadata-research/0.1 (independent academic portfolio project; python-requests)"
+select = ["id", "doi", "title", "publication_year", "publication_date", "type",
+          "authorships", "primary_location", "referenced_works_count"]
+
+[comparison]
+near_match_threshold = 0.90      # SequenceMatcher ratio for "near match" of titles/journals

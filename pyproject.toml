@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scholarly-metadata-research"
+version = "0.1.0"
+description = "Two reproducible bibliometric portfolio studies using OpenAlex and Crossref metadata."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT (code only; see DATA_RIGHTS_AUDIT.md for data)" }
+dependencies = [
+    "requests>=2.32",   # HTTP client for both APIs
+    "pandas>=2.2",      # tabular processing
+    "numpy>=2.0",       # deterministic sampling, numeric helpers
+    "matplotlib>=3.9",  # static PNG figures
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "types-requests",
+    "pandas-stubs",
+]
+notebooks = [
+    "nbformat>=5",   # build notebooks programmatically
+    "nbclient>=0.10", # execute notebooks headlessly for verification
+    "ipykernel>=6",   # kernel used by nbclient / Jupyter
+]
+
+[tool.setuptools]
+packages = ["scholarly_common", "oa_bc", "cr_audit"]
+
+[tool.setuptools.package-dir]
+scholarly_common = "shared/scholarly_common"
+oa_bc = "projects/openalex_brazil_canada/src/oa_bc"
+cr_audit = "projects/crossref_metadata_audit/src/cr_audit"
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib -ra"
+testpaths = [
+    "tests",
+    "projects/openalex_brazil_canada/tests",
+    "projects/crossref_metadata_audit/tests",
+]
+markers = [
+    "integration: makes real (small, bounded) API calls; runs only when RUN_INTEGRATION=1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["local", "**/data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "BLE"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["scholarly_common", "oa_bc", "cr_audit"]
+
+[tool.mypy]
+python_version = "3.12"
+disallow_untyped_defs = true
+warn_unused_ignores = true
+warn_return_any = true
+no_implicit_optional = true
+ignore_missing_imports = true
