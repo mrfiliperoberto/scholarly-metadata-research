@@ -13,6 +13,40 @@ Two small, reproducible studies of scholarly metadata built on open bibliographi
 | [Open Science Research Landscape: Brazil and Canada (2015–2025)](projects/openalex_brazil_canada/README.md) | How has output retrieved by open-science search terms evolved in Brazil and Canada between 2015 and 2025, by institutional affiliation? | OpenAlex |
 | [DOI Metadata Quality Audit](projects/crossref_metadata_audit/README.md) | How complete and consistent are selected bibliographic fields across OpenAlex and Crossref for the same DOIs? | OpenAlex, Crossref |
 
+## At a glance (preliminary results)
+
+**Project 1: Open-science-related output in Brazil and Canada (OpenAlex, 2015–2025)**
+- 3,977 works matched open-science search terms (Brazil 2,150; Canada 1,912;
+  85 co-affiliated with both).
+- Relative to each country's total output, Canada is higher in every year
+  (2025: 21.3 vs 19.1 per 10,000 works), although Brazil has more works in
+  absolute terms since 2022.
+- Search language matters: using only English terms would miss 32% of the
+  Brazilian works but only 2% of the Canadian ones.
+- Diamond open access accounts for 38.7% of Brazilian works vs 6.6% of
+  Canadian works, mirroring each country's overall publishing system.
+
+![Works per 10,000 national works, Brazil and Canada](projects/openalex_brazil_canada/figures/v2/p1_per_10k_national.png)
+
+**Project 2: DOI metadata audit (OpenAlex vs Crossref, 100 DOIs)**
+- 93 DOIs were found in both sources; the other 7 are DataCite DOIs, so their
+  absence from Crossref is expected.
+- Agreement is high for titles (97.8%), document types (98.9%) and ISSNs
+  (100% overlap).
+- Publisher agreement is low (51%) because the sources record different
+  things (host organisation vs depositing member), not because either is
+  wrong.
+- ORCID sets are identical in only 44% of records, but in 51 of 54 records
+  every Crossref ORCID also appears in OpenAlex.
+- In all 11 date differences, OpenAlex gives the earlier date (likely online
+  vs print publication; not yet verified record by record).
+
+![Field agreement, OpenAlex vs Crossref](projects/crossref_metadata_audit/figures/p2_agreement.png)
+
+**Start here:** [Project 1 results](projects/openalex_brazil_canada/reports/RESULTS.md)
+· [Project 2 results](projects/crossref_metadata_audit/reports/RESULTS.md)
+· [ISS-01: how a four-work count gap revealed truncated author lists](projects/openalex_brazil_canada/reports/ISS_01_SUMMARY.md)
+
 > **Disclaimer.** This is independent portfolio work. It is not affiliated with, endorsed by or produced in collaboration with OpenAlex (OurResearch/Impactstory), Crossref, the University of Ottawa or the ScholCommLab. Results describe what the two databases contained on the query date (2026-12-16). They make no claims about research quality or causal effects.
 
 ## What the repository demonstrates
