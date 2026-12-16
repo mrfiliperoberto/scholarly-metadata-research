@@ -10,7 +10,7 @@ Two small, reproducible studies of scholarly metadata built on open bibliographi
 
 | Project | Question | Sources |
 |---|---|---|
-| [Open Science Research Landscape: Brazil and Canada (2015–2025)](projects/openalex_brazil_canada/README.md) | How has scholarly production related to open science evolved in Brazil and Canada between 2015 and 2025, by institutional affiliation? | OpenAlex |
+| [Open Science Research Landscape: Brazil and Canada (2015–2025)](projects/openalex_brazil_canada/README.md) | How has output retrieved by open-science search terms evolved in Brazil and Canada between 2015 and 2025, by institutional affiliation? | OpenAlex |
 | [DOI Metadata Quality Audit](projects/crossref_metadata_audit/README.md) | How complete and consistent are selected bibliographic fields across OpenAlex and Crossref for the same DOIs? | OpenAlex, Crossref |
 
 > **Disclaimer.** This is independent portfolio work. It is not affiliated with, endorsed by or produced in collaboration with OpenAlex (OurResearch/Impactstory), Crossref, the University of Ottawa or the ScholCommLab. Results describe what the two databases contained on the query date (2026-12-16). They make no claims about research quality or causal effects.
@@ -18,7 +18,7 @@ Two small, reproducible studies of scholarly metadata built on open bibliographi
 ## What the repository demonstrates
 - API clients with timeouts, throttling, exponential backoff, `Retry-After` handling, budget guards, caching and resumable (checkpointed) collection.
 - Explicit operational definitions: institutional country versus authorship country, full counting versus unique counting, and documented denominators.
-- Data-rights handling. Abstracts and full text are never requested or stored, and a guard enforces this ([DATA_RIGHTS_AUDIT.md](DATA_RIGHTS_AUDIT.md)).
+- Data-rights handling. Abstract text is never stored: the pipeline never requests the abstract field from OpenAlex (searches match abstracts server-side), and Crossref responses are reduced to a field whitelist before anything is cached or written, with a guard that rejects any abstract key ([DATA_RIGHTS_AUDIT.md](DATA_RIGHTS_AUDIT.md)).
 - A search strategy tested for sensitivity: language, field, breadth and geographic definition.
 - 107 offline unit tests and 2 opt-in integration tests, with `ruff` and `mypy` clean.
 
@@ -48,7 +48,7 @@ py -3.14 -m venv .venv
 - **No record-level data is redistributed.** Raw API responses, caches, processed record-level tables and comparison files are git-ignored and are not part of this repository.
 - **Published results and figures are aggregates** derived from:
   - **OpenAlex**, whose data OpenAlex declares to be CC0. Cite: Priem, J., Piwowar, H., & Orr, R. (2022). *OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts*. arXiv:2205.01833.
-  - **Crossref** REST API: bibliographic metadata treated as facts; abstracts are excluded (never requested or stored).
+  - **Crossref** REST API: bibliographic metadata treated as facts. Abstracts returned in Crossref responses are dropped before anything is cached or written.
 - **Reproduce** the record-level data and the aggregates locally with the scripts (`scripts/run_all.ps1`; see [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md)).
 - See [DATA_RIGHTS_AUDIT.md](DATA_RIGHTS_AUDIT.md) for quotes, URLs and dates.
 
@@ -69,9 +69,10 @@ This is an independent learning project, developed with AI assistance.
   also proposed most of the operational methodological choices (search
   terms, sampling design, comparison rules), which I reviewed and accepted,
   changed or rejected. A separate AI review session (Claude) checked
-  methodology and licensing. It flagged a count discrepancy that was traced
-  to truncated author lists in the OpenAlex API and fixed (see the [ISS-01
-  summary](projects/openalex_brazil_canada/reports/ISS_01_SUMMARY.md)).
+  methodology and licensing. It suggested that an unexplained count gap,
+  already reported in the first version, could come from truncated author
+  lists in OpenAlex API responses; this was confirmed and fixed (see the
+  [ISS-01 summary](projects/openalex_brazil_canada/reports/ISS_01_SUMMARY.md)).
 - **Responsibility:** I am responsible for the content, the interpretations
   and any errors, and for the decision to publish. AI tools are not authors
   of this work.
