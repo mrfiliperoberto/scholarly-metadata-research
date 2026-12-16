@@ -1,0 +1,53 @@
+[
+  {
+    "_comment": "SYNTHETIC: fully concordant pair",
+    "doi": "10.5555/syn.p1",
+    "agency": "crossref",
+    "openalex": {"id": "https://openalex.org/WSYNP1", "doi": "https://doi.org/10.5555/syn.p1",
+      "title": "Open Science in Practice", "publication_year": 2020, "publication_date": "2020-03-04",
+      "type": "article", "referenced_works_count": 30,
+      "authorships": [{"author_position": "first", "display_name": "Maria da Silva", "raw_author_name": "Maria da Silva", "orcid": "https://orcid.org/0000-0000-0000-0002"},
+                      {"author_position": "last", "display_name": "John Roe", "raw_author_name": "J. Roe", "orcid": null}],
+      "source": {"display_name": "Journal of Synthetic Studies", "issn": ["0000-0019", "0000-0027"], "issn_l": "0000-0019", "type": "journal", "host_organization_name": "Synthetic Press"}},
+    "crossref": {"DOI": "10.5555/syn.p1", "title": ["Open science in practice"], "issued": {"date-parts": [[2020, 3, 4]]},
+      "type": "journal-article", "container-title": ["Journal of Synthetic Studies"], "ISSN": ["0000-0019"],
+      "publisher": "Synthetic Press Ltd", "reference-count": 32,
+      "author": [{"given": "Maria", "family": "da Silva", "ORCID": "http://orcid.org/0000-0000-0000-0002", "sequence": "first"},
+                 {"given": "John", "family": "Roe", "sequence": "additional"}]}
+  },
+  {
+    "_comment": "SYNTHETIC: title with markup and typo (near), date differs, author count differs",
+    "doi": "10.5555/syn.p2",
+    "agency": "crossref",
+    "openalex": {"id": "https://openalex.org/WSYNP2", "doi": "https://doi.org/10.5555/syn.p2",
+      "title": "Data sharing among Brazilian researchers", "publication_year": 2021, "publication_date": "2021-01-10",
+      "type": "review", "referenced_works_count": 0,
+      "authorships": [{"author_position": "first", "display_name": "Ana Souza", "raw_author_name": null, "orcid": null}],
+      "source": {"display_name": "Synthetic Reviews", "issn": null, "issn_l": null, "type": "journal", "host_organization_name": null}},
+    "crossref": {"DOI": "10.5555/syn.p2", "title": ["<i>Data</i> sharing amongst Brazilian researchers"], "issued": {"date-parts": [[2020, 12]]},
+      "published-online": {"date-parts": [[2021, 1, 10]]},
+      "type": "journal-article", "container-title": ["Synthetic Reviews"], "ISSN": ["0000-0035"],
+      "publisher": "Another Publisher", "reference-count": 12,
+      "author": [{"given": "Ana", "family": "Souza", "sequence": "first"}, {"name": "Synthetic Consortium", "sequence": "additional"}]}
+  },
+  {
+    "_comment": "SYNTHETIC: DOI registered elsewhere, not in Crossref",
+    "doi": "10.5555/syn.p3",
+    "agency": "datacite",
+    "openalex": {"id": "https://openalex.org/WSYNP3", "doi": "https://doi.org/10.5555/syn.p3",
+      "title": "A synthetic dataset", "publication_year": 2022, "publication_date": "2022-06-01",
+      "type": "dataset", "referenced_works_count": 0, "authorships": [], "source": null},
+    "crossref": null
+  },
+  {
+    "_comment": "SYNTHETIC: type not mappable, year disagrees",
+    "doi": "10.5555/syn.p4",
+    "agency": "crossref",
+    "openalex": {"id": "https://openalex.org/WSYNP4", "doi": "https://doi.org/10.5555/syn.p4",
+      "title": "Synthetic paratext", "publication_year": 2019, "publication_date": "2019-12-20",
+      "type": "paratext", "referenced_works_count": null,
+      "authorships": [], "source": {"display_name": "Synthetic Proceedings", "issn": null, "issn_l": null, "type": "conference", "host_organization_name": null}},
+    "crossref": {"DOI": "10.5555/syn.p4", "title": ["Synthetic paratext"], "issued": {"date-parts": [[2020]]},
+      "type": "component", "container-title": [], "ISSN": [], "publisher": "Synthetic Org", "reference-count": 0, "author": []}
+  }
+]

@@ -1,0 +1,76 @@
+{
+  "_comment": "SYNTHETIC fixture shaped like an OpenAlex /works list response. Not real data. Includes an abstract_inverted_index on purpose to test that it is dropped.",
+  "meta": {"count": 3, "page": 1, "per_page": 100, "next_cursor": null},
+  "results": [
+    {
+      "id": "https://openalex.org/WSYN000001",
+      "doi": "https://doi.org/10.5555/SYN.0001",
+      "title": "Synthetic study on open practices",
+      "publication_year": 2020,
+      "publication_date": "2020-05-17",
+      "type": "article",
+      "cited_by_count": 4,
+      "locations_count": 2,
+      "countries_distinct_count": 2,
+      "institutions_distinct_count": 2,
+      "abstract_inverted_index": {"synthetic": [0], "abstract": [1]},
+      "open_access": {"is_oa": true, "oa_status": "gold", "any_repository_has_fulltext": false},
+      "primary_location": {"is_oa": true, "license": "cc-by", "version": "publishedVersion",
+        "source": {"id": "https://openalex.org/SSYN1", "display_name": "Synthetic Journal", "type": "journal",
+                   "issn_l": "0000-0019", "host_organization_name": "Synthetic Publisher"}},
+      "authorships": [
+        {"author_position": "first", "raw_author_name": "A. Synthetic", "raw_affiliation_strings": ["Synthetic Univ BR"],
+         "author": {"id": "https://openalex.org/ASYN1", "display_name": "Ana Synthetic", "orcid": "https://orcid.org/0000-0000-0000-0001"},
+         "institutions": [{"id": "https://openalex.org/ISYNBR1", "display_name": "Synthetic University of Brazil A", "ror": null, "country_code": "BR", "type": "education"}],
+         "countries": ["BR"], "is_corresponding": true},
+        {"author_position": "last", "raw_author_name": "B. Example",
+         "author": {"id": "https://openalex.org/ASYN2", "display_name": "Ben Example", "orcid": null},
+         "institutions": [
+           {"id": "https://openalex.org/ISYNCA1", "display_name": "Synthetic University of Canada A", "ror": null, "country_code": "CA", "type": "education"},
+           {"id": "https://openalex.org/ISYNXX1", "display_name": "Synthetic Institute Without Country", "ror": null, "country_code": null, "type": "facility"}
+         ],
+         "countries": ["CA"], "is_corresponding": false}
+      ]
+    },
+    {
+      "id": "https://openalex.org/WSYN000002",
+      "doi": null,
+      "title": "Synthetic Brazilian-only work",
+      "publication_year": 2021,
+      "publication_date": "2021-02-30",
+      "type": "preprint",
+      "cited_by_count": null,
+      "locations_count": 1,
+      "countries_distinct_count": 1,
+      "institutions_distinct_count": 1,
+      "open_access": {"is_oa": null, "oa_status": null, "any_repository_has_fulltext": null},
+      "primary_location": null,
+      "authorships": [
+        {"author_position": "first",
+         "author": {"id": "https://openalex.org/ASYN3", "display_name": "Caio Synthetic", "orcid": null},
+         "institutions": [{"id": "https://openalex.org/ISYNBR2", "display_name": "Synthetic Institute of Brazil B", "ror": null, "country_code": "BR", "type": "education"}],
+         "countries": ["BR"], "is_corresponding": true}
+      ]
+    },
+    {
+      "id": "https://openalex.org/WSYN000003",
+      "doi": "https://doi.org/10.5555/syn.0003",
+      "title": "Synthetic Canadian work with an affiliation lacking a country",
+      "publication_year": 2019,
+      "publication_date": "2018-12-31",
+      "type": "review",
+      "cited_by_count": 0,
+      "locations_count": 1,
+      "countries_distinct_count": 1,
+      "institutions_distinct_count": 2,
+      "open_access": {"is_oa": false, "oa_status": "closed", "any_repository_has_fulltext": false},
+      "primary_location": {"is_oa": false, "license": null, "version": null, "source": null},
+      "authorships": [
+        {"author_position": "first",
+         "author": {"id": "https://openalex.org/ASYN4", "display_name": "Dana Example", "orcid": null},
+         "institutions": [{"id": "https://openalex.org/ISYNCA2", "display_name": "Synthetic College of Canada B", "ror": null, "country_code": "CA", "type": "education"}],
+         "countries": ["CA", "US"], "is_corresponding": true}
+      ]
+    }
+  ]
+}
