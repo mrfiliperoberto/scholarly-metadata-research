@@ -1,0 +1,80 @@
+# Scholarly Metadata Research
+
+> **Status: work in progress (v0.1, December 2026).** Results are
+> preliminary: the search strategy's precision has not yet been
+> validated (see Limitations). Independent project; not affiliated with
+> or endorsed by OpenAlex, Crossref, the University of Ottawa or the
+> ScholCommLab.
+
+Two small, reproducible studies of scholarly metadata built on open bibliographic sources:
+
+| Project | Question | Sources |
+|---|---|---|
+| [Open Science Research Landscape: Brazil and Canada (2015–2025)](projects/openalex_brazil_canada/README.md) | How has scholarly production related to open science evolved in Brazil and Canada between 2015 and 2025, by institutional affiliation? | OpenAlex |
+| [DOI Metadata Quality Audit](projects/crossref_metadata_audit/README.md) | How complete and consistent are selected bibliographic fields across OpenAlex and Crossref for the same DOIs? | OpenAlex, Crossref |
+
+> **Disclaimer.** This is independent portfolio work. It is not affiliated with, endorsed by or produced in collaboration with OpenAlex (OurResearch/Impactstory), Crossref, the University of Ottawa or the ScholCommLab. Results describe what the two databases contained on the query date (2026-12-16). They make no claims about research quality or causal effects.
+
+## What the repository demonstrates
+- API clients with timeouts, throttling, exponential backoff, `Retry-After` handling, budget guards, caching and resumable (checkpointed) collection.
+- Explicit operational definitions: institutional country versus authorship country, full counting versus unique counting, and documented denominators.
+- Data-rights handling. Abstracts and full text are never requested or stored, and a guard enforces this ([DATA_RIGHTS_AUDIT.md](DATA_RIGHTS_AUDIT.md)).
+- A search strategy tested for sensitivity: language, field, breadth and geographic definition.
+- 92 offline unit tests and 2 opt-in integration tests, with `ruff` and `mypy` clean.
+
+## Layout
+```
+shared/scholarly_common/     HTTP, cache, checkpoint, DOI, I/O guard, logging, plotting
+shared/synthetic_fixtures/   synthetic test fixtures (not real data)
+projects/openalex_brazil_canada/   Project 1 (config/, src/oa_bc/, tests/, notebooks/, reports/, figures/, data/)
+projects/crossref_metadata_audit/  Project 2 (config/, src/cr_audit/, tests/, notebooks/, reports/, figures/, data/)
+docs/                        data dictionary, reproducibility, limitations, API reference, decisions
+scripts/                     run_all.ps1, build_notebooks.py, workspace_audit.py
+local/                       private run logs and the final review report (git-ignored)
+```
+
+## Quick start (Windows PowerShell; on POSIX shells use `.venv/bin/python`)
+```powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -e . --no-deps
+.\.venv\Scripts\python.exe -m pytest                      # offline tests
+.\scripts\run_all.ps1 -Synthetic                          # whole pipeline on synthetic data, no network
+.\scripts\run_all.ps1                                     # real run (uses the APIs; see docs/REPRODUCIBILITY.md)
+```
+
+## Data and licensing
+- **Code:** MIT (see [LICENSE](LICENSE)).
+- **No record-level data is redistributed.** Raw API responses, caches, processed record-level tables and comparison files are git-ignored and are not part of this repository.
+- **Published results and figures are aggregates** derived from:
+  - **OpenAlex**, whose data OpenAlex declares to be CC0. Cite: Priem, J., Piwowar, H., & Orr, R. (2022). *OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts*. arXiv:2205.01833.
+  - **Crossref** REST API: bibliographic metadata treated as facts; abstracts are excluded (never requested or stored).
+- **Reproduce** the record-level data and the aggregates locally with the scripts (`scripts/run_all.ps1`; see [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md)).
+- See [DATA_RIGHTS_AUDIT.md](DATA_RIGHTS_AUDIT.md) for quotes, URLs and dates.
+
+## How to cite the data sources
+- Priem, J., Piwowar, H., & Orr, R. (2022). *OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts*. arXiv:2205.01833. https://arxiv.org/abs/2205.01833. Data from OpenAlex (openalex.org), CC0.
+- Crossref REST API, https://api.crossref.org, documentation at https://www.crossref.org/documentation/retrieve-metadata/rest-api/.
+
+## How this project was built
+This is an independent learning project, developed with AI assistance.
+
+- **My role:** I defined the research questions, scope and sources; wrote
+  the instructions for each step; reviewed the reports, code and outputs;
+  ran the pipeline and tests; inspected the figures; and asked for audits
+  and corrections. I can explain the main modules and design decisions. I
+  am still developing my Python skills.
+- **AI assistance:** Claude Code (Anthropic), used in VS Code, wrote almost
+  all of the code, the tests and the first drafts of the documentation. It
+  also proposed most of the operational methodological choices (search
+  terms, sampling design, comparison rules), which I reviewed and accepted,
+  changed or rejected. A separate AI review session (Claude) checked
+  methodology and licensing. It flagged a count discrepancy that was traced
+  to truncated author lists in the OpenAlex API and fixed (see the [ISS-01
+  summary](projects/openalex_brazil_canada/reports/ISS_01_SUMMARY.md)).
+- **Responsibility:** I am responsible for the content, the interpretations
+  and any errors, and for the decision to publish. AI tools are not authors
+  of this work.
+
+## Documentation map
+[RESEARCH_METHODOLOGY.md](RESEARCH_METHODOLOGY.md) · [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) · [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) · [docs/LIMITATIONS.md](docs/LIMITATIONS.md) · [docs/API_REFERENCE.md](docs/API_REFERENCE.md) · [docs/DECISIONS.md](docs/DECISIONS.md) · [PROJECT_STATUS.md](PROJECT_STATUS.md) · [PROJECT_LOG.md](PROJECT_LOG.md)
