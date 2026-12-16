@@ -23,7 +23,10 @@ P1 = [
            "Independent portfolio work, not endorsed by OpenAlex, the University of Ottawa or "
            "the ScholCommLab. All logic lives in `src/oa_bc/`; this notebook only calls it."),
     ("md", "**2. Research question.** How has scholarly production related to open science "
-           "evolved in Brazil and Canada between 2015 and 2025, by institutional affiliation?"),
+           "evolved in Brazil and Canada between 2015 and 2025, by institutional affiliation?\n\n"
+           "Operationally, the corpus consists of works retrieved by open-science search terms in "
+           "titles and abstracts; it measures output matching these terms, not all open-science "
+           "research (precision not yet validated; see Limitations)."),
     ("md", "**3. Sources.** OpenAlex API (CC0 data; see `DATA_RIGHTS_AUDIT.md` for the "
            "Terms-of-Service caveat). Query date: see the collection manifest below."),
     ("code", "import json\n\nimport pandas as pd\n\nfrom oa_bc import CONFIG_PATH, DATA_DIR, "

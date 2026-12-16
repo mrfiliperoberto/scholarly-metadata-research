@@ -2,6 +2,8 @@
 
 **Question.** How has scholarly production related to open science evolved in Brazil and Canada between 2015 and 2025, considering the institutional affiliations of the works?
 
+Operationally, the corpus consists of works retrieved by open-science search terms in titles and abstracts; it measures output matching these terms, not all open-science research (precision not yet validated; see Limitations).
+
 **Source.** OpenAlex API, queried 2026-12-16. Independent analysis, not endorsed by OpenAlex, the University of Ottawa or the ScholCommLab.
 
 ## Summary of findings (descriptive; see [reports/RESULTS.md](reports/RESULTS.md))
