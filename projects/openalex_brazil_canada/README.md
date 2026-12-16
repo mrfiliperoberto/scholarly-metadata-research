@@ -36,7 +36,7 @@ All query parameters are in [config/study.toml](config/study.toml).
 | `reports/ISS_01_SUMMARY.md` | first version vs corrected version (aggregate summary) |
 | `reports/archive/RESULTS_v1.md` | first-version results, preserved |
 | `reports/generated/` | generated tables (git-ignored) |
-| `figures/v2/` | corrected PNG figures (git-ignored; real data); `figures/*.png` = first version |
+| `figures/v2/` | corrected PNG figures (aggregate; included in the repository); `figures/*.png` = first version (generated locally; not included in the repository) |
 | `data/raw`, `data/processed` (v1), `data/processed_v2`, `data/synthetic` | git-ignored |
 | [DATA_RIGHTS_AUDIT.md](DATA_RIGHTS_AUDIT.md) | project-level rights summary |
 

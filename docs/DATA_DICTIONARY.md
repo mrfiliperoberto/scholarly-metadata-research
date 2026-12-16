@@ -1,6 +1,6 @@
 # Data Dictionary
 
-No abstracts or full text are present in any file. Real-data files are local and git-ignored.
+No abstracts or full text are present in any file. Real-data files are local and git-ignored: every data file and generated table described below is generated locally and not included in the repository.
 
 ## Project 1: raw records (`projects/openalex_brazil_canada/data/raw/core/page_NNNNN.jsonl`)
 Schema `oa_bc.work.v1`, one OpenAlex work per line, whitelisted from the API fields requested with `select` = `id, doi, title, publication_year, publication_date, type, authorships, primary_location, open_access, cited_by_count, locations_count, countries_distinct_count, institutions_distinct_count`.

@@ -1,6 +1,6 @@
 # Project Log
 
-All times are 2026-12-16 UTC (local time UTC−3). Each step lists its verification.
+All times are 2026-12-16 UTC (local time UTC−3). Each step lists its verification. Files cited below under `data/` and `local/`, and `reports/ISS_01_RECONCILIATION.md`: generated locally; not included in the repository.
 
 | Time (UTC) | Step | Result | Verification |
 |---|---|---|---|
